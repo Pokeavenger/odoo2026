@@ -32,3 +32,8 @@ export async function createUser({ fullName, email, passwordHash, roleId }) {
   const { rows } = await pool.query(queries.INSERT_USER, [fullName, email, passwordHash, roleId]);
   return rows[0];
 }
+
+export async function findAll() {
+  const { rows } = await pool.query(queries.GET_ALL_USERS);
+  return rows;
+}

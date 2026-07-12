@@ -38,6 +38,8 @@ export function Navbar() {
     }
   };
 
+  const isSettingsPage = location.pathname === '/settings';
+
   return (
     <nav className="navbar">
       <div className="navbar-search-container">
@@ -46,8 +48,9 @@ export function Navbar() {
         </svg>
         <input 
           type="text" 
-          placeholder={isTripsPage ? "Search trips, vehicles, or drivers..." : "Search..."} 
+          placeholder={isSettingsPage ? "Search users by name or role..." : (isTripsPage ? "Search trips, vehicles, or drivers..." : "Search...")} 
           className="navbar-search-input" 
+          onChange={(e) => window.dispatchEvent(new CustomEvent('navbar-search', { detail: e.target.value }))}
         />
       </div>
 

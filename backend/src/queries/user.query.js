@@ -23,3 +23,10 @@ export const INSERT_USER = `
   VALUES ($1, $2, $3, $4)
   RETURNING user_id, full_name, email, is_active, created_at
 `;
+
+export const GET_ALL_USERS = `
+  SELECT u.user_id, u.full_name, u.email, u.is_active, u.created_at, r.role_name
+  FROM users u
+  JOIN roles r ON u.role_id = r.role_id
+  ORDER BY u.user_id ASC
+`;

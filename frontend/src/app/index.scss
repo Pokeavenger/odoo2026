@@ -21,6 +21,11 @@
   box-sizing: border-box;
 }
 
+select option {
+  background-color: #0f1524;
+  color: white;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);

@@ -114,3 +114,12 @@ export async function logout(req, res, next) {
     next(error);
   }
 }
+
+export async function getAllUsers(req, res, next) {
+  try {
+    const users = await userRepository.findAll();
+    return res.status(200).json(users);
+  } catch (error) {
+    next(error);
+  }
+}

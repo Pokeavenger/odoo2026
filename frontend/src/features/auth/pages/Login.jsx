@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hook/useAuth.js';
 import { toast } from 'react-toastify';
+import './auth.scss';
 
 export function Login() {
   const [email, setEmail] = useState('');

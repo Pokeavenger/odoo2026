@@ -13,6 +13,7 @@ import MaintenanceList from '../features/maintenance/pages/MaintenanceList.jsx';
 import FuelList from '../features/fuel/pages/FuelList.jsx';
 import ExpensesList from '../features/expenses/pages/ExpensesList.jsx';
 import ReportsList from '../features/reports/pages/ReportsList.jsx';
+import SettingsList from '../features/settings/pages/SettingsList.jsx';
 import Forbidden from '../shared/Forbidden.jsx';
 import NotFound from '../shared/NotFound.jsx';
 import RoleGuard from '../shared/RoleGuard.jsx';
@@ -64,6 +65,7 @@ export const router = createBrowserRouter([
             element: <RoleGuard permission="view_analytics" />,
             children: [{ path: '/reports', element: <ReportsList /> }],
           },
+          { path: '/settings', element: <SettingsList /> },
         ],
       },
     ],
