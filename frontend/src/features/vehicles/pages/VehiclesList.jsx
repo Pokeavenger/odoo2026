@@ -3,7 +3,7 @@ import useVehicles from '../hook/useVehicles.js';
 import './vehicles.scss';
 
 export function VehiclesList() {
-  const { vehicles, loading, fetchVehicles, createVehicle } = useVehicles();
+  const { vehicles, loading, fetchVehicles, createVehicle, deleteVehicle } = useVehicles();
   const [showModal, setShowModal] = useState(false);
 
   // Filters state
@@ -149,6 +149,7 @@ export function VehiclesList() {
                 <th>ODOMETER</th>
                 <th>ACQ. COST</th>
                 <th>STATUS</th>
+                <th style={{ width: '80px', textAlign: 'center' }}>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
@@ -166,11 +167,18 @@ export function VehiclesList() {
                         {vehicle.status?.toUpperCase() === 'IN MAINTENANCE' ? 'IN SHOP' : vehicle.status?.toUpperCase()}
                       </span>
                     </td>
+                    <td style={{ textAlign: 'center' }}>
+                      <button className="delete-trash-btn" onClick={() => deleteVehicle(vehicle.vehicle_id)} title="Delete Vehicle">
+                        <svg className="trash-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="7" className="empty-row">No vehicles registered matching filters.</td>
+                  <td colSpan="8" className="empty-row">No vehicles registered matching filters.</td>
                 </tr>
               )}
             </tbody>

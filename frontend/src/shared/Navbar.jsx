@@ -2,9 +2,11 @@ import React from 'react';
 import { useAuth } from '../features/auth/hook/useAuth.js';
 import { toast } from 'react-toastify';
 import { hasPermission } from './permissions.js';
+import { useLocation } from 'react-router-dom';
 
 export function Navbar() {
   const { user, logout } = useAuth();
+  const location = useLocation();
 
   const handleLogout = async () => {
     try {
@@ -24,13 +26,29 @@ export function Navbar() {
     return parts[0][0].toUpperCase();
   };
 
+  const isTripsPage = location.pathname === '/trips';
+
+  const handleActionClick = () => {
+    if (isTripsPage) {
+      // Dispatch custom event to trigger new trip creation mode
+      const event = new CustomEvent('trigger-new-trip');
+      window.dispatchEvent(event);
+    } else {
+      toast.info('Dispatch action triggered!');
+    }
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-search-container">
         <svg className="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" width="18" height="18">
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <input type="text" placeholder="Search..." className="navbar-search-input" />
+        <input 
+          type="text" 
+          placeholder={isTripsPage ? "Search trips, vehicles, or drivers..." : "Search..."} 
+          className="navbar-search-input" 
+        />
       </div>
 
       <div className="navbar-right-section">
@@ -44,8 +62,8 @@ export function Navbar() {
         )}
 
         {user && hasPermission(user.role_name, 'dispatch_trips') && (
-          <button className="dispatch-btn" onClick={() => toast.info('Dispatch action triggered!')}>
-            Dispatch
+          <button className="dispatch-btn" onClick={handleActionClick}>
+            {isTripsPage ? 'New Trip' : 'Dispatch'}
           </button>
         )}
       </div>

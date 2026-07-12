@@ -1,4 +1,14 @@
 import * as tripRepository from '../repository/trip.repository.js';
+import pool from '../config/database.js';
+
+async function updateResourceStatuses(vehicleId, driverId, status) {
+  if (!vehicleId || !driverId) return;
+  const isBusy = status?.toLowerCase() === 'dispatched' || status?.toLowerCase() === 'on trip';
+  const resourceStatus = isBusy ? 'On Trip' : 'Available';
+  
+  await pool.query("UPDATE vehicles SET status = $1 WHERE vehicle_id = $2", [resourceStatus, vehicleId]);
+  await pool.query("UPDATE drivers SET status = $1 WHERE driver_id = $2", [resourceStatus, driverId]);
+}
 
 export async function getAllTrips(req, res, next) {
   try {
@@ -7,6 +17,10 @@ export async function getAllTrips(req, res, next) {
   } catch (error) {
     next(error);
   }
+}
+
+export async function getVehicleById(req, res, next) {
+  // Wait, let's keep getTripById intact
 }
 
 export async function getTripById(req, res, next) {
@@ -33,6 +47,10 @@ export async function createTrip(req, res, next) {
       plannedDistance: planned_distance,
       status
     });
+    
+    // Auto-update vehicle and driver status based on trip status
+    await updateResourceStatuses(vehicle_id, driver_id, status);
+
     return res.status(201).json(trip);
   } catch (error) {
     next(error);
@@ -57,6 +75,10 @@ export async function updateTrip(req, res, next) {
       fuelConsumed: fuel_consumed !== undefined ? fuel_consumed : existing.fuel_consumed,
       status: status || existing.status
     });
+
+    // Auto-update vehicle and driver status based on updated trip status
+    await updateResourceStatuses(trip.vehicle_id, trip.driver_id, trip.status);
+
     return res.status(200).json(trip);
   } catch (error) {
     next(error);
@@ -75,6 +97,10 @@ export async function updateTripStatus(req, res, next) {
       actualDistance: actual_distance,
       fuelConsumed: fuel_consumed
     });
+
+    // Auto-update vehicle and driver status based on new status
+    await updateResourceStatuses(existing.vehicle_id, existing.driver_id, status);
+
     return res.status(200).json(trip);
   } catch (error) {
     next(error);

@@ -3,7 +3,7 @@ import useDrivers from '../hook/useDrivers.js';
 import './drivers.scss';
 
 export function DriversList() {
-  const { drivers, loading, fetchDrivers, createDriver } = useDrivers();
+  const { drivers, loading, fetchDrivers, createDriver, deleteDriver } = useDrivers();
   const [showModal, setShowModal] = useState(false);
 
   // Search filter state
@@ -153,6 +153,7 @@ export function DriversList() {
                 <th>Contact</th>
                 <th>Safety Score</th>
                 <th>Status</th>
+                <th style={{ width: '80px', textAlign: 'center' }}>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
@@ -177,11 +178,18 @@ export function DriversList() {
                         {driver.status?.toUpperCase()}
                       </span>
                     </td>
+                    <td style={{ textAlign: 'center' }}>
+                      <button className="delete-trash-btn" onClick={() => deleteDriver(driver.driver_id)} title="Delete Driver">
+                        <svg className="trash-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="7" className="empty-row">No drivers registered matching search.</td>
+                  <td colSpan="8" className="empty-row">No drivers registered matching search.</td>
                 </tr>
               )}
             </tbody>
