@@ -61,9 +61,9 @@ export function Navbar() {
           </div>
         )}
 
-        {user && hasPermission(user.role_name, 'dispatch_trips') && (
-          <button className="dispatch-btn" onClick={handleActionClick}>
-            {isTripsPage ? 'New Trip' : 'Dispatch'}
+        {user && (
+          <button className="dispatch-btn" onClick={handleLogout}>
+            Sign Out
           </button>
         )}
       </div>

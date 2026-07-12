@@ -19,13 +19,15 @@ export const PERMISSIONS = {
   ],
   'Driver': [
     'view_dashboard',
-    'view_trips', // only their own trips (filtered at resource level)
+    'view_trips',
+    'view_drivers',
     'view_fuel_logs',
-    'manage_fuel_logs', // allowed to log fuel
+    'manage_fuel_logs',
   ],
   'Safety Officer': [
     'view_dashboard',
     'view_drivers',
+    'manage_drivers',
     'view_trips',
     'manage_trips',
     'view_maintenance',

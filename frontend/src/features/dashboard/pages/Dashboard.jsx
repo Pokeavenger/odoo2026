@@ -64,8 +64,8 @@ export function Dashboard() {
   const availableVehicles = filteredVehicles.filter(v => v.status?.toLowerCase() === 'available').length;
   const inMaintenance = filteredVehicles.filter(v => v.status?.toLowerCase() === 'in maintenance' || v.status?.toLowerCase() === 'in shop').length;
   
-  const activeTripsCount = filteredTrips.filter(t => t.status?.toLowerCase() === 'on trip').length;
-  const pendingTripsCount = filteredTrips.filter(t => t.status?.toLowerCase() === 'dispatched' || t.status?.toLowerCase() === 'draft').length;
+  const activeTripsCount = filteredTrips.filter(t => t.status?.toLowerCase() === 'on trip' || t.status?.toLowerCase() === 'dispatched').length;
+  const pendingTripsCount = filteredTrips.filter(t => t.status?.toLowerCase() === 'draft').length;
   
   // Active drivers count (drivers currently assigned to active trips, or status 'On Duty')
   const activeDriversCount = drivers.filter(d => d.status?.toLowerCase() === 'active' || d.status?.toLowerCase() === 'on trip').length;

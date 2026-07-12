@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import useTrips from '../hook/useTrips.js';
 import api from '../../../shared/services/api.js';
+import { useAuth } from '../../auth/hook/useAuth.js';
+import { hasPermission } from '../../../shared/permissions.js';
 import { toast } from 'react-toastify';
 import './trips.scss';
 
 export function TripsList() {
   const { trips, loading, fetchTrips, createTrip, updateTripStatus } = useTrips();
+  const { user } = useAuth();
+  const canCreateTrip = user && hasPermission(user.role_name, 'dispatch_trips');
   const [vehicles, setVehicles] = useState([]);
   const [drivers, setDrivers] = useState([]);
   
@@ -78,9 +82,18 @@ export function TripsList() {
     return v.status?.toLowerCase() === 'available';
   });
 
+  const isExpired = (dateStr) => {
+    if (!dateStr) return false;
+    const expiryDate = new Date(dateStr);
+    if (isNaN(expiryDate.getTime())) return false;
+    const today = new Date();
+    return expiryDate < today;
+  };
+
   const availableDriversList = drivers.filter(d => {
     if (selectedTrip && d.driver_id === selectedTrip.driver_id) return true;
-    return d.status?.toLowerCase() === 'available';
+    const isLicenseExpired = isExpired(d.license_expiry_date);
+    return d.status?.toLowerCase() === 'available' && !isLicenseExpired;
   });
 
   // Capacity Validation
@@ -176,34 +189,47 @@ export function TripsList() {
 
   return (
     <div className="trips-page-container">
+      {/* Header section with page title & action */}
+      <div className="drivers-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+        <div className="title-section">
+          <h1>Trips & Dispatches</h1>
+          <p className="page-subtitle">Schedule, dispatch, cancel, and complete trips for drivers and vehicles</p>
+        </div>
+        {canCreateTrip && (
+          <button className="add-driver-btn" onClick={handleResetForm} style={{ backgroundColor: '#3b82f6' }}>
+            + New Trip
+          </button>
+        )}
+      </div>
+
       {/* Visual Lifecycle Progress Bar */}
       <div className="trip-lifecycle-card">
         <h3 className="lifecycle-title">TRIP LIFECYCLE</h3>
         <div className="lifecycle-steps">
           <div 
             className={`lifecycle-step ${activeStep === 'draft' ? 'active' : ''}`}
-            onClick={() => handleUpdateStatus('Draft')}
+            onClick={() => canCreateTrip && handleUpdateStatus('Draft')}
           >
             <div className="bullet">1</div>
             <span className="step-label">Draft</span>
           </div>
           <div 
             className={`lifecycle-step ${activeStep === 'dispatched' || activeStep === 'on trip' ? 'active' : ''}`}
-            onClick={() => handleUpdateStatus('Dispatched')}
+            onClick={() => canCreateTrip && handleUpdateStatus('Dispatched')}
           >
             <div className="bullet">2</div>
             <span className="step-label">Dispatched</span>
           </div>
           <div 
             className={`lifecycle-step ${activeStep === 'completed' ? 'active' : ''}`}
-            onClick={() => handleUpdateStatus('Completed')}
+            onClick={() => canCreateTrip && handleUpdateStatus('Completed')}
           >
             <div className="bullet">3</div>
             <span className="step-label">Completed</span>
           </div>
           <div 
             className={`lifecycle-step ${activeStep === 'cancelled' ? 'active' : ''}`}
-            onClick={() => handleUpdateStatus('Cancelled')}
+            onClick={() => canCreateTrip && handleUpdateStatus('Cancelled')}
           >
             <div className="bullet">4</div>
             <span className="step-label">Cancelled</span>
@@ -215,8 +241,19 @@ export function TripsList() {
       <div className="trips-main-layout">
         {/* Left Side: Create Trip / Info Card */}
         <div className="create-trip-card">
-          <h3>{selectedTrip ? `Trip Details - TR${String(selectedTrip.trip_id).padStart(3, '0')}` : 'Create Trip'}</h3>
-          <form onSubmit={handleDispatch} className="modal-form">
+          {!canCreateTrip && !selectedTrip ? (
+            <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-secondary)' }}>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" width="48" height="48" style={{ marginBottom: '16px', color: '#3b82f6', display: 'inline-block' }}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25s-7.5-4.108-7.5-11.25A7.5 7.5 0 1119.5 10.5z" />
+              </svg>
+              <h3 style={{ marginBottom: '8px' }}>Trips & Operations</h3>
+              <p style={{ fontSize: '13px', lineHeight: '1.5' }}>Select a dispatched trip from the Live Board to view details or complete your active trip.</p>
+            </div>
+          ) : (
+            <>
+              <h3>{selectedTrip ? `Trip Details - TR${String(selectedTrip.trip_id).padStart(3, '0')}` : 'Create Trip'}</h3>
+              <form onSubmit={handleDispatch} className="modal-form">
             <div className="form-row">
               <div className="form-group">
                 <label>SOURCE</label>
@@ -347,14 +384,16 @@ export function TripsList() {
                       >
                         Complete Trip
                       </button>
-                      <button 
-                        type="button" 
-                        className="btn-dispatch" 
-                        style={{ backgroundColor: '#ef4444' }} 
-                        onClick={() => handleUpdateStatus('Cancelled')}
-                      >
-                        Cancel Trip
-                      </button>
+                      {canCreateTrip && (
+                        <button 
+                          type="button" 
+                          className="btn-dispatch" 
+                          style={{ backgroundColor: '#ef4444' }} 
+                          onClick={() => handleUpdateStatus('Cancelled')}
+                        >
+                          Cancel Trip
+                        </button>
+                      )}
                     </>
                   )}
                   <button type="button" className="btn-cancel" onClick={handleResetForm} style={{ flex: 1 }}>
@@ -364,6 +403,8 @@ export function TripsList() {
               )}
             </div>
           </form>
+          </>
+          )}
         </div>
 
         {/* Right Side: Live Board List Panel */}

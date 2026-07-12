@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import useDrivers from '../hook/useDrivers.js';
+import { useAuth } from '../../auth/hook/useAuth.js';
+import { hasPermission } from '../../../shared/permissions.js';
 import './drivers.scss';
 
 export function DriversList() {
   const { drivers, loading, fetchDrivers, createDriver, deleteDriver } = useDrivers();
+  const { user } = useAuth();
+  const canManageDrivers = user && hasPermission(user.role_name, 'manage_drivers');
   const [showModal, setShowModal] = useState(false);
 
   // Search filter state
@@ -118,9 +122,11 @@ export function DriversList() {
           <h1>Drivers & Safety Profiles</h1>
           <p className="page-subtitle">Manage driver credentials and operational status</p>
         </div>
-        <button className="add-driver-btn" onClick={handleOpenModal}>
-          + Add Driver
-        </button>
+        {canManageDrivers && (
+          <button className="add-driver-btn" onClick={handleOpenModal}>
+            + Add Driver
+          </button>
+        )}
       </div>
 
       {/* Search Bar matching top styling */}
@@ -153,7 +159,7 @@ export function DriversList() {
                 <th>Contact</th>
                 <th>Safety Score</th>
                 <th>Status</th>
-                <th style={{ width: '80px', textAlign: 'center' }}>ACTIONS</th>
+                {canManageDrivers && <th style={{ width: '80px', textAlign: 'center' }}>ACTIONS</th>}
               </tr>
             </thead>
             <tbody>
@@ -178,18 +184,20 @@ export function DriversList() {
                         {driver.status?.toUpperCase()}
                       </span>
                     </td>
-                    <td style={{ textAlign: 'center' }}>
-                      <button className="delete-trash-btn" onClick={() => deleteDriver(driver.driver_id)} title="Delete Driver">
-                        <svg className="trash-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                      </button>
-                    </td>
+                    {canManageDrivers && (
+                      <td style={{ textAlign: 'center' }}>
+                        <button className="delete-trash-btn" onClick={() => deleteDriver(driver.driver_id)} title="Delete Driver">
+                          <svg className="trash-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        </button>
+                      </td>
+                    )}
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="8" className="empty-row">No drivers registered matching search.</td>
+                  <td colSpan={canManageDrivers ? 8 : 7} className="empty-row">No drivers registered matching search.</td>
                 </tr>
               )}
             </tbody>
