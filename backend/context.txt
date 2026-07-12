@@ -1,0 +1,45 @@
+TransitOps Backend Context
+=========================
+
+Overview:
+---------
+Node.js + Express backend API using ES modules, connecting to a PostgreSQL database for a transit operations tracking system.
+
+Key Dependencies:
+-----------------
+- Express: Server framework
+- pg: PostgreSQL client (uses raw SQL queries)
+- argon2: Hashing driver and user passwords
+- jsonwebtoken: Authentication and session management via HTTP-only cookies
+- cookie-parser: Parsing cookies for authentication middleware
+- cors: Cross-Origin Resource Sharing
+- nodemon: Development auto-restart
+
+Database & Config:
+------------------
+- Located in `src/config/db.js` (or similar database configuration)
+- Environment variables configured via `.env` file at the root.
+
+Architecture:
+-------------
+1. Entrypoint: `server.js` (runs the server on configured port)
+2. Application setup: `src/app.js` (middleware registration, routing, error handling)
+3. Routes: `src/routes/`
+   - `auth.route.js`: Handles login, register, logout, and token verification.
+   - `driver.route.js`: Driver profiles and status management.
+   - `expense.route.js`: Logging and tracking expenses (fuel, repair, toll, etc.).
+   - `fuel.route.js`: Fuel purchase logs and tracking efficiency.
+   - `maintenance.route.js`: Scheduling and logging maintenance logs.
+   - `trip.route.js`: Scheduling, dispatching, and tracking trip logs.
+   - `vehicle.route.js`: Managing fleet vehicles.
+   - `report.route.js`: Generating summary reports.
+4. Controllers: `src/controller/` (business logic, handling requests and calling services/repositories)
+5. Repositories / Queries: `src/repository/` and `src/queries/` (database interactions)
+6. Middlewares: `src/middleware/` (e.g., auth, error, logging validation)
+
+Rules & Patterns:
+-----------------
+- Code Style: ES modules (`import`/`export` syntax).
+- Authentication: Secure cookies containing JWT, verified using a custom authentication middleware.
+- Database: Explicit PostgreSQL client queries, avoiding ORMs to maximize performance and query transparency.
+- Error Handling: Managed globally using error handling middleware.

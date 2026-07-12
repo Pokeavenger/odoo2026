@@ -1,0 +1,46 @@
+TransitOps Frontend Context
+==========================
+
+Overview:
+---------
+React + Vite single-page application (SPA) styling with SCSS and vanilla CSS for a modern Transit Operations dashboard.
+
+Key Dependencies:
+-----------------
+- React: Frontend library (v19)
+- React Router DOM: Routing and page navigation (v7)
+- Axios: HTTP client for interacting with the backend API
+- Sass: CSS preprocessor
+- React Toastify: Notification library for user feedback
+- Oxlint: Ultra-fast linter for JavaScript/React codebase
+
+Aesthetics & Design System:
+---------------------------
+- Root styles and variable design tokens defined in `src/app/index.scss`.
+- Modern color scheme, typography, custom layout components, and utility classes.
+- Standard cross-browser properties defined (e.g., `background-clip: text` for gradients on text).
+
+Architecture:
+-------------
+1. Entrypoint: `src/main.jsx`
+2. App setup & Routing: `src/app/` (including global styles `index.scss`)
+3. Features: `src/features/`
+   - `auth`: Sign in, sign up, role-based entry portals.
+   - `dashboard`: Centralized analytics, metrics, and alerts.
+   - `drivers`: Driver lists, details, and shift schedules.
+   - `expenses`: Logging/filtering operations expenses.
+   - `fuel`: Fuel logs and mileage calculation views.
+   - `maintenance`: Maintenance scheduling and service logs.
+   - `trips`: Active trips, trip forms, and routing.
+   - `vehicles`: Fleet inventory and status.
+   - `reports`: PDF/Excel/chart generation interface.
+4. Shared Components & Services: `src/shared/`
+   - Services like `api.js` for custom API clients (configured to proxy requests through Vite to the backend).
+   - Core Layouts (Header, Navbar, Sidebar, Protected Routes).
+   - Global UI components (Button, Input, Card, Modal, Spinner).
+
+Rules & Patterns:
+-----------------
+- Environment: Vite proxy targets backend endpoints dynamically (e.g. `/api/*` proxies to the backend port).
+- Layout: Responsive design system with custom grid, flex layout, and standard variables.
+- State: Custom context and service APIs for user sessions and state management.

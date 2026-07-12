@@ -1,13 +1,47 @@
 export const GET_ALL_TRIPS = `
-  SELECT trip_id, source, destination, vehicle_id, driver_id, cargo_weight, planned_distance, actual_distance, fuel_consumed, status, created_at, dispatched_at, completed_at
-  FROM trips
-  ORDER BY trip_id DESC
+  SELECT 
+    t.trip_id, 
+    t.source, 
+    t.destination, 
+    t.vehicle_id, 
+    t.driver_id, 
+    t.cargo_weight, 
+    t.planned_distance, 
+    t.actual_distance, 
+    t.fuel_consumed, 
+    t.status, 
+    t.created_at, 
+    t.dispatched_at, 
+    t.completed_at,
+    v.vehicle_name,
+    d.full_name AS driver_name
+  FROM trips t
+  LEFT JOIN vehicles v ON t.vehicle_id = v.vehicle_id
+  LEFT JOIN drivers d ON t.driver_id = d.driver_id
+  ORDER BY t.trip_id DESC
 `;
 
 export const GET_TRIP_BY_ID = `
-  SELECT trip_id, source, destination, vehicle_id, driver_id, cargo_weight, planned_distance, actual_distance, fuel_consumed, status, created_at, dispatched_at, completed_at
-  FROM trips
-  WHERE trip_id = $1
+  SELECT 
+    t.trip_id, 
+    t.source, 
+    t.destination, 
+    t.vehicle_id, 
+    t.driver_id, 
+    t.cargo_weight, 
+    t.planned_distance, 
+    t.actual_distance, 
+    t.fuel_consumed, 
+    t.status, 
+    t.created_at, 
+    t.dispatched_at, 
+    t.completed_at,
+    v.vehicle_name,
+    d.full_name AS driver_name
+  FROM trips t
+  LEFT JOIN vehicles v ON t.vehicle_id = v.vehicle_id
+  LEFT JOIN drivers d ON t.driver_id = d.driver_id
+  WHERE t.trip_id = $1
 `;
 
 export const INSERT_TRIP = `
