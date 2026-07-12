@@ -1,0 +1,441 @@
+.reports-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.reports-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+
+    .btn-action-filter, .btn-action-pdf {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+
+      &:hover {
+        color: white;
+        border-color: white;
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+  }
+}
+
+/* 4 KPI Grid Cards */
+.reports-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-metric-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+
+  /* Left accent color bar */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+  }
+
+  &.kpi-blue::before { background-color: #3b82f6; }
+  &.kpi-purple::before { background-color: #8b5cf6; }
+  &.kpi-orange::before { background-color: #f97316; }
+  &.kpi-indigo::before { background-color: #6366f1; }
+
+  .kpi-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .kpi-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: white;
+    font-weight: 800;
+    
+    .value {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    .unit {
+      font-size: 18px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+  }
+
+  .kpi-trend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+
+    svg {
+      color: #10b981;
+    }
+
+    &.trend-up {
+      color: #34d399;
+    }
+  }
+
+  .kpi-formula-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+}
+
+/* Charts & Costliest units Row */
+.reports-charts-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 380px;
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .chart-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: white;
+      }
+
+      p {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-secondary);
+
+      .legend-pill {
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        background-color: #3b82f6;
+      }
+    }
+  }
+
+  /* Custom Bar Visualizer */
+  .bar-chart-visualizer {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 32px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-bottom: 8px;
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 12%;
+      position: relative;
+
+      .bar-fill {
+        width: 100%;
+        background-color: rgba(59, 130, 246, 0.15);
+        border-radius: 4px 4px 0 0;
+        position: relative;
+        transition: height 0.3s;
+        min-height: 8px;
+
+        &.bar-active {
+          background-color: #3b82f6;
+        }
+
+        .bar-tooltip {
+          position: absolute;
+          top: -36px;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #1e293b;
+          border: 1px solid var(--border-color);
+          color: white;
+          padding: 4px 8px;
+          border-radius: 4px;
+          font-size: 11px;
+          font-weight: 700;
+          white-space: nowrap;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      .month-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
+
+.costliest-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 380px;
+
+  .card-header-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+  }
+
+  .costliest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+  }
+
+  .costliest-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+
+      .item-name {
+        color: white;
+      }
+
+      .item-cost-num {
+        color: var(--text-primary);
+      }
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+
+      .progress-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+
+        &.fill-orange { background-color: #f97316; }
+        &.fill-dark-orange { background-color: #ea580c; }
+        &.fill-blue { background-color: #3b82f6; }
+      }
+    }
+  }
+
+  .costliest-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+
+    .label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .total-cost {
+      font-size: 18px;
+      font-weight: 800;
+      color: white;
+    }
+  }
+}
+
+/* Bottom table card */
+.efficiency-log-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  overflow-x: auto;
+
+  .card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .btn-view-all {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        color: white;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .efficiency-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 14px;
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .vehicle-id-col {
+      font-weight: 700;
+      color: white;
+    }
+
+    .efficiency-num-col {
+      font-weight: 700;
+      color: white;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+      background-color: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+
+      &.badge-optimal {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: #34d399;
+      }
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 32px 0;
+    }
+  }
+}

@@ -1,4 +1,13 @@
 import * as maintenanceRepository from '../repository/maintenance.repository.js';
+import pool from '../config/database.js';
+
+async function updateVehicleMaintenanceStatus(vehicleId, maintenanceStatus) {
+  if (!vehicleId) return;
+  const inShop = maintenanceStatus?.toLowerCase() === 'active' || maintenanceStatus?.toLowerCase() === 'in shop';
+  const vehicleStatus = inShop ? 'In Shop' : 'Available';
+  
+  await pool.query("UPDATE vehicles SET status = $1 WHERE vehicle_id = $2", [vehicleStatus, vehicleId]);
+}
 
 export async function getAllMaintenance(req, res, next) {
   try {
@@ -24,12 +33,17 @@ export async function getMaintenanceById(req, res, next) {
 export async function createMaintenance(req, res, next) {
   try {
     const { vehicle_id, description, cost, status } = req.body;
+    const normalizedStatus = (status === 'Completed' || status === 'Archive' || status === 'Closed') ? 'Closed' : 'Active';
     const log = await maintenanceRepository.create({
       vehicleId: vehicle_id,
       description,
       cost: cost !== undefined ? cost : 0,
-      status
+      status: normalizedStatus
     });
+
+    // Auto-update vehicle status based on maintenance log status
+    await updateVehicleMaintenanceStatus(vehicle_id, normalizedStatus);
+
     return res.status(201).json(log);
   } catch (error) {
     next(error);
@@ -43,12 +57,17 @@ export async function updateMaintenance(req, res, next) {
       return res.status(404).json({ message: 'Maintenance log not found' });
     }
     const { vehicle_id, description, cost, status } = req.body;
+    const normalizedStatus = (status === 'Completed' || status === 'Archive' || status === 'Closed') ? 'Closed' : 'Active';
     const log = await maintenanceRepository.update(req.params.id, {
       vehicleId: vehicle_id,
       description,
       cost: cost !== undefined ? cost : existing.cost,
-      status: status || existing.status
+      status: normalizedStatus
     });
+
+    // Auto-update vehicle status based on updated maintenance log status
+    await updateVehicleMaintenanceStatus(vehicle_id || existing.vehicle_id, normalizedStatus);
+
     return res.status(200).json(log);
   } catch (error) {
     next(error);

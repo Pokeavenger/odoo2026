@@ -1,0 +1,212 @@
+.fuel-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fuel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  .header-actions {
+    display: flex;
+    gap: 16px;
+
+    .btn-action-orange {
+      background-color: #f97316; // Orange
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: #ea580c;
+      }
+    }
+  }
+}
+
+.fuel-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-x: auto;
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .fuel-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 14px;
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .vehicle-name-col {
+      font-weight: 700;
+      color: white;
+    }
+
+    .liters-col {
+      font-weight: 600;
+      color: white;
+    }
+
+    .cost-col {
+      font-weight: 700;
+      color: white;
+    }
+
+    .trip-id-col {
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+      min-width: 90px;
+
+      &.badge-available {
+        background-color: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+      }
+
+      &.badge-completed {
+        background-color: rgba(6, 182, 212, 0.15);
+        color: #22d3ee;
+      }
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 32px 0;
+    }
+  }
+}
+
+/* Bottom Calculation Banner */
+.cost-banner-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.8) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .banner-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .calc-icon {
+      background-color: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calc-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .calc-title {
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .calc-formula {
+        font-size: 15px;
+        font-weight: 700;
+        color: white;
+      }
+    }
+  }
+
+  .banner-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    @media (max-width: 640px) {
+      align-items: flex-start;
+    }
+
+    .total-cost-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f97316; // Orange
+      line-height: 1;
+    }
+
+    .total-cost-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+  }
+}

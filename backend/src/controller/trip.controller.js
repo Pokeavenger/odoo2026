@@ -92,10 +92,20 @@ export async function updateTripStatus(req, res, next) {
       return res.status(404).json({ message: 'Trip not found' });
     }
     const { status, actual_distance, fuel_consumed } = req.body;
+    
+    // Default actual distance and fuel consumed if completing the trip
+    const defaultDistance = actual_distance !== undefined && actual_distance !== null 
+      ? actual_distance 
+      : (status === 'Completed' ? existing.planned_distance : null);
+      
+    const defaultFuel = fuel_consumed !== undefined && fuel_consumed !== null 
+      ? fuel_consumed 
+      : (status === 'Completed' ? Math.round(Number(existing.planned_distance || 100) / 8.4) : null);
+
     const trip = await tripRepository.updateStatus(req.params.id, {
       status,
-      actualDistance: actual_distance,
-      fuelConsumed: fuel_consumed
+      actualDistance: defaultDistance,
+      fuelConsumed: defaultFuel
     });
 
     // Auto-update vehicle and driver status based on new status

@@ -17,7 +17,7 @@ export function validateMaintenance(req, res, next) {
     }
   }
 
-  const validStatuses = ['Active', 'Closed'];
+  const validStatuses = ['Active', 'Closed', 'Completed', 'Archive'];
   if (status !== undefined && status !== null && !validStatuses.includes(status)) {
     return res.status(400).json({ message: `Status must be one of: ${validStatuses.join(', ')}` });
   }

@@ -38,29 +38,11 @@ export function validateTrip(req, res, next) {
 }
 
 export function validateTripStatus(req, res, next) {
-  const { status, actual_distance, fuel_consumed } = req.body;
+  const { status } = req.body;
 
   const validStatuses = ['Draft', 'Dispatched', 'Completed', 'Cancelled'];
   if (!status || !validStatuses.includes(status)) {
     return res.status(400).json({ message: `Status must be one of: ${validStatuses.join(', ')}` });
-  }
-
-  if (status === 'Completed') {
-    if (actual_distance === undefined || actual_distance === null) {
-      return res.status(400).json({ message: 'Actual distance is required to complete trip' });
-    }
-    const dist = Number(actual_distance);
-    if (isNaN(dist) || dist <= 0) {
-      return res.status(400).json({ message: 'Actual distance must be a positive number' });
-    }
-
-    if (fuel_consumed === undefined || fuel_consumed === null) {
-      return res.status(400).json({ message: 'Fuel consumed is required to complete trip' });
-    }
-    const fuel = Number(fuel_consumed);
-    if (isNaN(fuel) || fuel <= 0) {
-      return res.status(400).json({ message: 'Fuel consumed must be a positive number' });
-    }
   }
 
   next();

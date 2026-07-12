@@ -1,7 +1,8 @@
 export const GET_ALL_MAINTENANCE = `
-  SELECT maintenance_id, vehicle_id, description, cost, status, created_at, closed_at
-  FROM maintenance_logs
-  ORDER BY maintenance_id DESC
+  SELECT m.maintenance_id, m.vehicle_id, m.description, m.cost, m.status, m.created_at, m.closed_at, v.vehicle_name
+  FROM maintenance_logs m
+  LEFT JOIN vehicles v ON m.vehicle_id = v.vehicle_id
+  ORDER BY m.maintenance_id DESC
 `;
 
 export const GET_MAINTENANCE_BY_ID = `
